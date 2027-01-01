@@ -6,3 +6,7 @@ main_bp = Blueprint("main", __name__)
 def debug_db_uri():
     from flask import current_app
     return {"db_uri": current_app.config["SQLALCHEMY_DATABASE_URI"]}
+
+@main_bp.route("/health", methods=["GET"])
+def health():
+    return {"status": "ok"}
